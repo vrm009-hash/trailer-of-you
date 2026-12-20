@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trailer of You</title>
+<meta name="claude:search" content="An interactive web toy where you answer five quick questions and get a personalized nine-second movie trailer video with music, starring you. It has a glowing 3D wireframe background that changes color with your answers. Similar to personality quizzes and AI video generators; the video downloads and shares to social media.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0818;--txt:#f6f1ff;--mut:#b6a9d6;--a:#ff3d8b;--b:#4de1ff;--r:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--txt);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(13,8,24,.85))}
+main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:24px 20px}
+.scr{display:none;width:100%;max-width:640px;text-align:left}
+.scr.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+h1{font:800 clamp(2rem,7vw,3.6rem)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 18px}
+h2{font:800 clamp(1.4rem,5vw,2.1rem)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;margin:18px 0 22px}
+p{color:var(--mut);font-size:1.05rem;line-height:1.55;margin:0 0 24px;max-width:46ch}
+small{display:block;margin-top:16px;color:var(--mut);font-size:.85rem}
+input{width:100%;padding:16px 18px;margin-bottom:14px;border-radius:var(--r);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--txt);font:600 1rem Manrope,sans-serif;backdrop-filter:blur(10px)}
+input::placeholder{color:#8f82b2}
+button{font:700 1rem Manrope,sans-serif;color:var(--txt);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.cta{width:100%;padding:18px 24px;border:0;border-radius:var(--r);background:linear-gradient(110deg,var(--a),var(--b));color:#10061c;font-weight:800;font-size:1.1rem;transition:transform .15s,box-shadow .3s;box-shadow:0 10px 40px -10px var(--a)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 50px -8px var(--a)}
+.ghost{padding:14px 20px;border-radius:var(--r);border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+.ghost:hover{border-color:var(--a)}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .3s}
+.prog i.d{background:linear-gradient(90deg,var(--a),var(--b))}
+#opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:480px){#opts{grid-template-columns:1fr}}
+.opt{padding:22px 18px;text-align:left;border-radius:var(--r);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);backdrop-filter:blur(12px);transition:border-color .2s,transform .15s,background .2s}
+.opt:hover{border-color:var(--a);transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.opt.p{border-color:var(--b);background:rgba(255,255,255,.18);transform:scale(.97)}
+.wrap{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.frame{position:relative;height:min(66vh,620px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 90px -20px var(--a),0 0 0 1px rgba(255,255,255,.14)}
+.frame canvas,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{display:none}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+.sheet{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:8px}.sheet li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);color:var(--mut);font-size:.85rem}.sheet li b{font-weight:700;color:#6f6490;transition:color .3s}.sheet li.f b{color:var(--b)}.ban{display:none;margin:0 0 18px;padding:12px 16px;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px solid var(--a);font-weight:700}.side{flex:1;min-width:240px;max-width:300px}
+.side h2{margin-top:0}
+.side button{display:block;width:100%;margin-bottom:10px}
+#acts{display:none}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<section id="s-i" class="scr on">
+  <div class="ban" id="ban"></div>
+  <h1>Your life has a trailer. Want to see it?</h1>
+  <p>Answer 5 honest questions. We’ll cast you, write your villain, score the music and cut a trailer that’s uncomfortably about you.</p>
+  <input id="nm" maxlength="16" placeholder="Your first name (for the credits)" autocomplete="given-name" aria-label="Your first name">
+  <input id="nk" maxlength="14" placeholder="One word your friends call you (optional)" aria-label="Nickname">
+  <button class="cta" id="go">Cast me</button>
+  <small>Takes 40 seconds. Made in your browser, nothing is uploaded.</small>
+</section>
+<section id="s-q" class="scr">
+  <div class="prog" id="prog"></div>
+  <h2 id="qt"></h2>
+  <p id="qs" style="margin:-8px 0 20px"></p>
+  <div id="opts"></div>
+  <ul class="sheet" id="sheet" aria-label="Your casting sheet"></ul>
+</section>
+<section id="s-r" class="scr" style="max-width:820px">
+  <div class="wrap">
+    <div class="frame"><canvas id="cv" width="540" height="960"></canvas><video id="vd" playsinline controls loop></video><i class="bar" id="pb"></i></div>
+    <div class="side">
+      <h2 id="rt">Cutting your trailer…</h2>
+      <p id="rp">Keep this tab open. It plays in real time while we record it.</p>
+      <div id="acts">
+        <button class="cta" id="dl">Save video</button>
+        <button class="ghost" id="sh">Share trailer</button>
+        <button class="ghost" id="again">Make another</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const Q=[
+{q:"It’s 2 AM and you can’t sleep. What’s your mind doing?",s:"No wrong answers. Go with your gut.",o:[
+ {t:"Planning every possible outcome",sh:"Overthinker",d:"ALWAYS THINKING TOO MUCH",k:"OVERTHINKER",ti:"THE LOUDEST SILENCE",ag:"A MIND-BENDING THRILLER",c:["#4de1ff","#6a5cff"],f:55},
+ {t:"Building a whole future in my head",sh:"Dreamer",d:"ALWAYS HALF IN THE CLOUDS",k:"DREAMER",ti:"SKY WITHOUT A MAP",ag:"A DREAMY EPIC",c:["#ff5c8a","#ffb36b"],f:65.4},
+ {t:"Replaying what I should’ve said",sh:"Fighter",d:"ALWAYS READY FOR ROUND TWO",k:"FIGHTER",ti:"NO SECOND TAKES",ag:"A RAW ACTION DRAMA",c:["#ff4d4d","#ffb347"],f:49},
+ {t:"Googling flights to anywhere",sh:"Wanderer",d:"ALWAYS ONE STEP FROM LEAVING",k:"WANDERER",ti:"ONE WAY TICKET",ag:"AN OPEN-ROAD ADVENTURE",c:["#5cffb1","#2ea8ff"],f:61.7}]},
+{q:"What are you secretly chasing right now?",s:"The thing you rarely say out loud.",o:[
+ {t:"Freedom",sh:"Freedom",gl:"FREEDOM",gk:"FREEDOM"},
+ {t:"Someone who truly gets me",sh:"Being understood",gl:"SOMEONE WHO GETS IT",gk:"BELONGING"},
+ {t:"Proof that I can do this",sh:"Proof",gl:"PROOF THEY CAN",gk:"PROOF"},
+ {t:"A fresh start",sh:"Fresh start",gl:"A FRESH START",gk:"REBIRTH"}]},
+{q:"Every story needs a villain. Who’s yours?",s:"Be honest. Nobody’s watching.",o:[
+ {t:"My own doubt",sh:"Doubt",v:"THEIR OWN DOUBT",vs:"DOUBT",vk:"DOUBT"},
+ {t:"People who said I couldn’t",sh:"The naysayers",v:"EVERY VOICE THAT SAID NO",vs:"THE NAYSAYERS",vk:"NO"},
+ {t:"Time running out",sh:"Time",v:"A CLOCK THAT WON’T STOP",vs:"TIME",vk:"TICK TOCK"},
+ {t:"Who I used to be",sh:"The old me",v:"WHO THEY USED TO BE",vs:"THE OLD ME",vk:"THE PAST"}]},
+{q:"What should the soundtrack of this chapter feel like?",s:"We’ll score it live, just for you.",o:[
+ {t:"Slow and haunting",sh:"Haunting",b:72},{t:"Dreamy and floating",sh:"Dreamy",b:90},
+ {t:"Heartbeat drums",sh:"Heartbeat",b:110},{t:"Full adrenaline",sh:"Adrenaline",b:140}]},
+{q:"Last scene. What are you walking toward?",s:"This is how the trailer ends.",o:[
+ {t:"A sunrise, finally alone",sh:"Sunrise",s:"THE SUN WAS ALWAYS COMING."},
+ {t:"People who never stopped believing",sh:"Your people",s:"THEY NEVER WALKED ALONE."},
+ {t:"A door I was scared to open",sh:"The door",s:"THE DOOR WAS NEVER LOCKED."},
+ {t:"A cut to black. No answers.",sh:"Black",s:"SOME STORIES NEVER END."}]}
+];
+const LBL=["Character","Chasing","Villain","Score","Last scene"];
+let step=0,ans=[],A={},name="",nick="",AC=null,url=null,blob=null,ext="webm";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const N=()=>(name||"YOU").toUpperCase();
+
+/* 3D background */
+let pulse=0,speed=1,mx=0,my=0;
+const tc0=new THREE.Color("#6a5cff"),tc1=new THREE.Color("#ff3d8b");
+try{
+ const R=new THREE.WebGLRenderer({canvas:$("bg"),antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);C.position.z=7;
+ const km=new THREE.MeshBasicMaterial({color:0x6a5cff,wireframe:true,transparent:true,opacity:.4});
+ const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.7,.5,200,24),km);S.add(knot);
+ const n=1600,pos=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const r=5+Math.random()*10,th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1);
+  pos[i*3]=r*Math.sin(ph)*Math.cos(th);pos[i*3+1]=r*Math.sin(ph)*Math.sin(th);pos[i*3+2]=r*Math.cos(ph)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const pm=new THREE.PointsMaterial({color:0xff3d8b,size:.045,transparent:true,opacity:.9});
+ const pts=new THREE.Points(pg,pm);S.add(pts);
+ const base=()=>innerWidth>900?1:.8;
+ const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();knot.position.x=innerWidth>900?2.6:0};
+ size();addEventListener("resize",size);
+ addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ (function tick(){
+  const k=reduce?.1:1;
+  knot.rotation.x+=.0025*speed*k;knot.rotation.y+=.004*speed*k;pts.rotation.y+=.0006*speed*k;
+  pulse*=.92;knot.scale.setScalar(base()*(1+pulse*.3));
+  km.color.lerp(tc0,.06);pm.color.lerp(tc1,.06);
+  C.position.x+=(mx*1.5-C.position.x)*.04;C.position.y+=(-my*1.2-C.position.y)*.04;C.lookAt(0,0,0);
+  R.render(S,C);requestAnimationFrame(tick)})();
+}catch(e){}
+
+/* Challenge link */
+const from=(new URLSearchParams(location.search).get("f")||"").slice(0,16);
+if(from){$("ban").style.display="block";$("ban").textContent=from+" just got their life trailer. Now it’s your turn."}
+
+/* Quiz flow */
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
+function sheet(){$("sheet").innerHTML=LBL.map((l,i)=>`<li class="${ans[i]?"f":""}"><span>${l}</span><b>${ans[i]?ans[i].sh:"???"}</b></li>`).join("")}
+function ask(){
+ const d=Q[step];
+ $("prog").innerHTML=Q.map((_,i)=>`<i class="${i<step?"d":""}"></i>`).join("");
+ $("qt").textContent=d.q;$("qs").textContent=d.s;$("opts").innerHTML="";sheet();
+ d.o.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=()=>{b.classList.add("p");pick(o)};$("opts").appendChild(b)});
+}
+function pick(o){
+ ans.push(o);pulse=1.2;
+ if(o.c){tc0.set(o.c[0]);tc1.set(o.c[1]);const r=document.documentElement.style;r.setProperty("--a",o.c[1]);r.setProperty("--b",o.c[0])}
+ if(o.b)speed=o.b>100?3:1;
+ sheet();
+ setTimeout(()=>{step++;if(step<Q.length){ask()}else{A=Object.assign({},...ans);render()}},380);
+}
+$("go").onclick=()=>{
+ name=$("nm").value.trim();nick=$("nk").value.trim();
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+ step=0;ans=[];show("s-q");ask();
+};
+$("again").onclick=()=>{if(url)URL.revokeObjectURL(url);$("vd").pause();step=0;ans=[];speed=1;show("s-q");ask()};
+
+/* Trailer canvas */
+const W=540,H=960,T=12,FT=7.8,cv=$("cv"),cx=cv.getContext("2d");
+const clamp=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>clamp((t-a)/(b-a)),ease=x=>1-Math.pow(1-x,3);
+const vis=(t,a,b,f=.25)=>seg(t,a,a+f)*(1-seg(t,b-f,b));
+const stars=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,s:.5+Math.random()*2.5,l:20+Math.random()*90}));
+const FONT=s=>`800 ${s}px Unbounded,Impact,sans-serif`;
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+function lines(str,max){const w=str.split(" "),out=[];let cur="";
+ w.forEach(x=>{if((cur+" "+x).trim().length>max&&cur){out.push(cur);cur=x}else cur=(cur+" "+x).trim()});out.push(cur);return out}
+function big(str,y,size,col,a,scale,max){
+ const L=lines(str,max||13);let sz=size;
+ L.forEach(l=>{cx.font=FONT(sz);while(cx.measureText(l).width>W-80&&sz>16){sz-=2;cx.font=FONT(sz)}});
+ cx.save();cx.globalAlpha=a;cx.translate(W/2,y);cx.scale(scale||1,scale||1);cx.fillStyle=col;cx.textAlign="center";cx.textBaseline="middle";
+ cx.shadowColor=col;cx.shadowBlur=24;cx.font=FONT(sz);
+ L.forEach((l,i)=>cx.fillText(l,0,(i-(L.length-1)/2)*sz*1.2));cx.restore();
+}
+function small(str,y,a,col){cx.save();cx.globalAlpha=a;cx.fillStyle=col||"#fff";cx.textAlign="center";cx.textBaseline="middle";
+ cx.font="700 16px Manrope,sans-serif";if("letterSpacing"in cx)cx.letterSpacing="4px";cx.fillText(str,W/2+2,y);cx.restore()}
+function bg(t,fl){
+ const c0=A.c[0],c1=A.c[1],bpm=A.b;
+ cx.fillStyle="#07030f";cx.fillRect(0,0,W,H);
+ const g=cx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,560);
+ g.addColorStop(0,hexA(c0,.45+.25*fl));g.addColorStop(.6,hexA(c1,.18));g.addColorStop(1,"rgba(7,3,15,0)");
+ cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.fillStyle=hexA(c1,.5);
+ stars.forEach(s=>{const y=((s.y-t*s.l*(bpm/60))%H+H)%H;cx.fillRect(s.x,y,s.s,s.s*s.l/12)});
+}
+function draw(t){
+ const bpm=A.b,beat=(t*bpm/60)%1,fl=Math.pow(1-beat,4),c0=A.c[0],c1=A.c[1],sc=1+.05*seg(t,0,T);
+ bg(t,fl);
+ let v=vis(t,.7,2.8);
+ if(v>0){small("EVERYONE THINKS",H*.36,v);big(N(),H*.46,88,c0,v,sc,12);big(A.d,H*.58,34,"#fff",v,sc,20)}
+ v=vis(t,2.8,4.8);
+ if(v>0){small("BUT SECRETLY",H*.38,v);big("CHASING "+A.gl,H*.5,54,c0,v,sc,11)}
+ v=vis(t,4.8,6.8);
+ if(v>0){cx.save();cx.translate((Math.random()-.5)*12*fl,(Math.random()-.5)*12*fl);
+  small("AND STANDING IN THE WAY",H*.38,v);big(A.v,H*.5,56,"#fff",v,sc,11);cx.restore()}
+ if(t>=6.8&&t<FT){const w=[A.k,A.gk,A.vk],i=Math.floor((t-6.8)/.33)%3,lt=((t-6.8)%.33)/.33;
+  big(w[i],H*.5,72,i===1?c0:"#fff",1,1+.25*lt,9)}
+ v=seg(t,FT,FT+.3)*(1-seg(t,10.1,10.3));
+ if(v>0){small(A.ag,H*.34,v,c1);big(A.ti,H*.48,78,"#fff",v,1.35-.35*ease(seg(t,FT,FT+1)),10);
+  small(N()+" VS. "+A.vs,H*.66,v*seg(t,FT+.6,FT+1.1),c0)}
+ v=seg(t,10.3,10.7);
+ if(v>0){if(nick)small("AKA “"+nick.toUpperCase()+"”",H*.34,v,c0);
+  big(A.s,H*.46,40,"#fff",v,1,14);small("BASED ON A TRUE STORY. YOURS.",H*.62,v,c1);small("TRAILER-OF-YOU",H*.88,v*.7)}
+ cx.fillStyle="#000";cx.fillRect(0,0,W,110);cx.fillRect(0,H-110,W,110);
+ cx.fillStyle="rgba(255,255,255,.05)";for(let i=0;i<160;i++)cx.fillRect(Math.random()*W,Math.random()*H,1.5,1.5);
+ if(t<.7){cx.fillStyle=`rgba(0,0,0,${1-seg(t,0,.7)})`;cx.fillRect(0,0,W,H)}
+ if(t>FT&&t<FT+.3){cx.fillStyle=`rgba(255,255,255,${.85*(1-seg(t,FT,FT+.3))})`;cx.fillRect(0,0,W,H)}
+}
+const MSG=()=>["Casting "+N()+"…","Writing the villain…","Scoring the music…","Cutting the final scene…"];
+function lead(t){
+ const c0=A.c[0];bg(t,0);const n=Math.ceil(3.2-t),p=(t%1);
+ cx.save();cx.strokeStyle=c0;cx.lineWidth=6;cx.shadowColor=c0;cx.shadowBlur=20;
+ cx.beginPath();cx.arc(W/2,H*.45,130,-Math.PI/2,-Math.PI/2+p*6.283);cx.stroke();cx.restore();
+ big(String(Math.max(n,1)),H*.45,120,"#fff",1,1);
+ small(MSG()[Math.min(3,Math.floor(t/.8))],H*.66,1,c0);
+ cx.fillStyle="#000";cx.fillRect(0,0,W,110);cx.fillRect(0,H-110,W,110);
+}
+
+/* Music */
+function kick(m,t,v){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(m);o.start(t);o.stop(t+.35)}
+function music(bpm,root){
+ const dest=AC.createMediaStreamDestination(),m=AC.createGain();m.gain.value=.8;m.connect(dest);m.connect(AC.destination);
+ const t0=AC.currentTime+.03,f=AC.createBiquadFilter(),g=AC.createGain();
+ f.type="lowpass";f.frequency.setValueAtTime(200,t0);f.frequency.exponentialRampToValueAtTime(1800,t0+FT);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.2,t0+4);g.gain.setValueAtTime(.2,t0+FT);g.gain.linearRampToValueAtTime(0,t0+T);
+ [root,root*1.007,root*1.5,root*2.0].forEach(fr=>{const o=AC.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start(t0);o.stop(t0+T)});
+ f.connect(g);g.connect(m);
+ const sp=60/bpm;for(let b=0;b*sp<T-.3;b++){const tt=b*sp;if(tt>2.8)kick(m,t0+tt,tt>FT?.95:.5)}
+ kick(m,t0+FT,1.4);kick(m,t0+FT+.02,1.2);
+ return dest.stream;
+}
+
+/* Reveal + record */
+function render(){
+ show("s-r");$("acts").style.display="none";$("rt").textContent="Casting your trailer…";
+ $("rp").textContent="Stay here. Your trailer starts in 3 seconds.";
+ cv.style.display="block";$("vd").style.display="none";$("pb").style.width="0";
+ const st=performance.now();
+ (function L(){const t=(performance.now()-st)/1000;if(t<3.2){lead(t);requestAnimationFrame(L)}else record()})();
+}
+function record(){
+ $("rt").textContent="Now playing";$("rp").textContent="Recording while it plays, so you can save it in a moment.";
+ const stream=cv.captureStream(30);
+ try{if(AC)music(A.b,A.f).getAudioTracks().forEach(tr=>stream.addTrack(tr))}catch(e){}
+ const mt=["video/mp4;codecs=avc1","video/webm;codecs=vp9,opus","video/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ let rec=null,chunks=[];blob=null;
+ if(mt){ext=mt.startsWith("video/mp4")?"mp4":"webm";rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:4e6});
+  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{blob=new Blob(chunks,{type:mt.split(";")[0]});url=URL.createObjectURL(blob);
+   const v=$("vd");v.src=url;cv.style.display="none";v.style.display="block";v.play().catch(()=>{});done()};
+  rec.start()}
+ const st=performance.now();
+ (function loop(){const t=Math.min((performance.now()-st)/1000,T);draw(t);$("pb").style.width=(t/T*100)+"%";
+  if(t<T)requestAnimationFrame(loop);else if(rec)rec.stop();else done()})();
+}
+function done(){
+ $("rt").textContent=name?name+", that’s your trailer.":"That’s your trailer.";
+ $("rp").textContent=blob?"Post it and tag a friend. Dare them to get a scarier villain.":"Your browser can’t save video. Screen-record this preview to share it.";
+ $("acts").style.display="block";$("dl").style.display=$("sh").style.display=blob?"block":"none";
+}
+const title=()=>A.ti;
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=url;a.download="my-trailer."+ext;a.click()};
+$("sh").onclick=async()=>{
+ const link=location.origin+location.pathname+"?f="+encodeURIComponent(name||"A friend");
+ const text=`My life trailer is called “${title()}”. ${N()} vs. ${A.vs}. Get yours:`;
+ try{const f=new File([blob],"my-trailer."+ext,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text,url:link});
+  if(navigator.share)return await navigator.share({text,url:link});
+  await navigator.clipboard.writeText(text+" "+link);$("sh").textContent="Link copied"}catch(e){}
+};
+</script>
+</body>
+</html>
